@@ -1,0 +1,274 @@
+.lesson-card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 20px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1a1a1a;
+  border: 1px solid rgba(127, 255, 212, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(147, 208, 245, 0.06),
+    0 12px 40px rgba(0, 0, 0, 0.45);
+  min-height: clamp(260px, 28vw, 300px);
+}
+
+.lesson-card__media {
+  flex: 0 0 auto;
+  width: clamp(155px, 17vw, 200px);
+  aspect-ratio: 1 / 1;
+  align-self: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0c1220;
+}
+
+.lesson-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lesson-card__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100%;
+  padding: 2px 0 4px;
+}
+
+.lesson-card__title {
+  margin: 0 0 10px;
+  padding-right: 96px;
+  font-family: "Tektur", sans-serif;
+  font-size: clamp(20px, 2.1vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.lesson-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.lesson-card__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 10px;
+  border-radius: 8px;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.lesson-card__pill--duration {
+  background: #2e2e32;
+  color: rgba(241, 245, 249, 0.95);
+}
+
+.lesson-card__pill--difficulty {
+  background: #2e2e32;
+  color: rgba(241, 245, 249, 0.95);
+}
+
+.lesson-card__meta-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.lesson-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-card__tag {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+/* Яркие «неоновые» подложки, тёмный текст — как на макете */
+.lesson-card__tag--mint {
+  background: #5eead4;
+  color: #0f172a;
+}
+
+.lesson-card__tag--lavender {
+  background: #d8b4fe;
+  color: #1e1b4b;
+}
+
+.lesson-card__tag--sky {
+  background: #93d0f5;
+  color: #0f172a;
+}
+
+.lesson-card__lead {
+  margin: 0 0 10px;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.lesson-card__description {
+  margin: 0;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: rgba(203, 213, 225, 0.92);
+  flex: 1 1 auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lesson-card__xp-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(115, 240, 215, 0.4);
+  background: rgba(26, 52, 57, 0.44);
+  color: #b2fff0;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.lesson-card__xp-pill--done {
+  border-color: rgba(148, 163, 184, 0.42);
+  background: rgba(55, 65, 81, 0.52);
+  color: #d1d5db;
+}
+
+.lesson-card__xp-pill svg {
+  width: 13px;
+  height: 13px;
+}
+
+.lesson-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 4px;
+}
+
+.lesson-card__status {
+  font-family: "Anonymous Pro", monospace;
+  font-size: 13px;
+  color: rgba(204, 224, 255, 0.82);
+}
+
+.lesson-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 118px;
+  height: 32px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 8px;
+  background: #40e0d0;
+  color: #0f172a;
+  font-family: "Tektur", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(64, 224, 208, 0.35);
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lesson-card__cta:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 6px 22px rgba(64, 224, 208, 0.48);
+}
+
+.lesson-card__cta--repeat {
+  background: linear-gradient(135deg, #c6aaff 0%, #8b5cf6 100%);
+  color: #f8f7ff;
+  box-shadow: 0 4px 18px rgba(139, 92, 246, 0.34);
+}
+
+.lesson-card__cta--repeat:hover {
+  box-shadow: 0 6px 22px rgba(139, 92, 246, 0.48);
+}
+
+.lesson-card__cta:active {
+  transform: translateY(1px);
+}
+
+.lesson-card__cta:focus-visible {
+  outline: 2px solid #c6aaff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .lesson-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 18px;
+    gap: 14px;
+  }
+
+  .lesson-card__media {
+    width: clamp(130px, 46vw, 190px);
+    max-width: none;
+    margin: 0 auto;
+    align-self: center;
+  }
+
+  .lesson-card__footer {
+    justify-content: stretch;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lesson-card__title {
+    padding-right: 0;
+  }
+
+  .lesson-card__xp-pill {
+    top: 10px;
+    right: 10px;
+  }
+
+  .lesson-card__cta {
+    width: 100%;
+  }
+}

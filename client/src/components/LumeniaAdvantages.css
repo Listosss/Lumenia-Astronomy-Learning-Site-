@@ -1,0 +1,268 @@
+.lumenia-advantages {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 700px;
+  background-color: #01040a;
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(147, 208, 245, 0.1), transparent 46%),
+    radial-gradient(circle at 82% 18%, rgba(198, 170, 255, 0.09), transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(115, 240, 215, 0.07), transparent 46%),
+    linear-gradient(180deg, #02060d 0%, #01040a 48%, #03070e 100%);
+  color: #ffffff;
+}
+
+.lumenia-advantages::before,
+.lumenia-advantages::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+/* Плотнее звёздное поле: два слоя с разным масштабом */
+.lumenia-advantages::before {
+  opacity: 0.82;
+  background-image:
+    radial-gradient(1.4px 1.4px at 4% 8%, rgba(255, 255, 255, 0.95), transparent 72%),
+    radial-gradient(1px 1px at 9% 32%, rgba(255, 255, 255, 0.75), transparent 72%),
+    radial-gradient(1.6px 1.6px at 15% 62%, rgba(255, 255, 255, 0.9), transparent 72%),
+    radial-gradient(1.1px 1.1px at 21% 18%, rgba(255, 255, 255, 0.7), transparent 72%),
+    radial-gradient(1.5px 1.5px at 28% 48%, rgba(255, 255, 255, 0.88), transparent 72%),
+    radial-gradient(1px 1px at 34% 82%, rgba(255, 255, 255, 0.72), transparent 72%),
+    radial-gradient(1.7px 1.7px at 41% 12%, rgba(255, 255, 255, 0.92), transparent 72%),
+    radial-gradient(1.2px 1.2px at 47% 38%, rgba(255, 255, 255, 0.78), transparent 72%),
+    radial-gradient(1.4px 1.4px at 53% 71%, rgba(255, 255, 255, 0.85), transparent 72%),
+    radial-gradient(1px 1px at 59% 24%, rgba(255, 255, 255, 0.68), transparent 72%),
+    radial-gradient(1.6px 1.6px at 66% 55%, rgba(255, 255, 255, 0.9), transparent 72%),
+    radial-gradient(1.1px 1.1px at 73% 88%, rgba(255, 255, 255, 0.74), transparent 72%),
+    radial-gradient(1.5px 1.5px at 79% 16%, rgba(255, 255, 255, 0.86), transparent 72%),
+    radial-gradient(1.2px 1.2px at 86% 44%, rgba(255, 255, 255, 0.8), transparent 72%),
+    radial-gradient(1.3px 1.3px at 92% 68%, rgba(255, 255, 255, 0.82), transparent 72%),
+    radial-gradient(1px 1px at 97% 36%, rgba(255, 255, 255, 0.65), transparent 72%);
+}
+
+.lumenia-advantages::after {
+  opacity: 0.36;
+  background-size: 120% 120%;
+  background-position: 12% 8%;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(200, 230, 255, 0.85), transparent 70%),
+    radial-gradient(1.3px 1.3px at 25% 8%, rgba(255, 255, 255, 0.8), transparent 70%),
+    radial-gradient(0.9px 0.9px at 38% 35%, rgba(255, 255, 255, 0.65), transparent 70%),
+    radial-gradient(1.4px 1.4px at 52% 12%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(1px 1px at 65% 42%, rgba(230, 210, 255, 0.78), transparent 70%),
+    radial-gradient(1.2px 1.2px at 78% 22%, rgba(255, 255, 255, 0.82), transparent 70%),
+    radial-gradient(1px 1px at 88% 52%, rgba(255, 255, 255, 0.72), transparent 70%),
+    radial-gradient(1.5px 1.5px at 14% 72%, rgba(255, 255, 255, 0.88), transparent 70%),
+    radial-gradient(1px 1px at 44% 88%, rgba(200, 240, 255, 0.75), transparent 70%),
+    radial-gradient(1.1px 1.1px at 58% 62%, rgba(255, 255, 255, 0.7), transparent 70%),
+    radial-gradient(1.3px 1.3px at 72% 78%, rgba(255, 255, 255, 0.84), transparent 70%),
+    radial-gradient(0.9px 0.9px at 30% 58%, rgba(255, 255, 255, 0.62), transparent 70%),
+    radial-gradient(1.2px 1.2px at 6% 92%, rgba(255, 255, 255, 0.76), transparent 70%),
+    radial-gradient(1px 1px at 94% 8%, rgba(255, 255, 255, 0.68), transparent 70%);
+}
+
+.lumenia-advantages__container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 52px 32px 64px;
+  box-sizing: border-box;
+}
+
+.lumenia-advantages__title {
+  margin: 10px 0 0 0;
+  text-align: center;
+  color: #c6aaff;
+  font-family: "Tektur", sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.64px;
+}
+
+.lumenia-advantages__subtitle {
+  margin: 8px 0 0;
+  text-align: center;
+  color: #93d0f5;
+  font-family: "Cormorant", serif;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.48px;
+}
+
+.lumenia-advantages__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(212px, 1fr));
+  gap: 48px;
+  align-items: start;
+  margin-top: 56px;
+}
+
+.lumenia-advantages__card {
+  --arc-offset: 0px;
+  width: 256px;
+  max-width: 100%;
+  min-height: 274px;
+  margin: 0 auto;
+  border-radius: 128px;
+  background: rgba(56, 56, 56, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 28px 22px;
+  box-sizing: border-box;
+  transform: translateY(var(--arc-offset));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Дуга: крайние выше, средние заметно ниже (явная «улыбка») */
+.lumenia-advantages__card:nth-child(1),
+.lumenia-advantages__card:nth-child(4) {
+  --arc-offset: 12px;
+}
+
+.lumenia-advantages__card:nth-child(2),
+.lumenia-advantages__card:nth-child(3) {
+  --arc-offset: 108px;
+}
+
+.lumenia-advantages__card--violet {
+  box-shadow: 0 0 28px 16px rgba(198, 170, 255, 0.16);
+}
+
+.lumenia-advantages__card--blue {
+  box-shadow: 0 0 28px 16px rgba(147, 208, 245, 0.16);
+}
+
+.lumenia-advantages__card--mint {
+  box-shadow: 0 0 28px 16px rgba(115, 240, 215, 0.16);
+}
+
+.lumenia-advantages__card:hover {
+  transform: translateY(calc(var(--arc-offset) - 12px));
+}
+
+.lumenia-advantages__card--violet:hover {
+  box-shadow: 0 0 42px 24px rgba(198, 170, 255, 0.34);
+}
+
+.lumenia-advantages__card--blue:hover {
+  box-shadow: 0 0 42px 24px rgba(147, 208, 245, 0.34);
+}
+
+.lumenia-advantages__card--mint:hover {
+  box-shadow: 0 0 42px 24px rgba(115, 240, 215, 0.34);
+}
+
+.lumenia-advantages__card-title {
+  margin: 0;
+  font-family: "Changa", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.4px;
+  letter-spacing: 9%;
+}
+
+.lumenia-advantages__card--violet .lumenia-advantages__card-title {
+  color: #c6aaff;
+}
+
+.lumenia-advantages__card--blue .lumenia-advantages__card-title {
+  color: #93d0f5;
+}
+
+.lumenia-advantages__card--mint .lumenia-advantages__card-title {
+  color: #73f0d7;
+}
+
+.lumenia-advantages__card-text {
+  margin: 0;
+  max-width: 100%;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 18px;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 1400px) {
+  .lumenia-advantages__grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 52px 44px;
+    margin-top: 48px;
+  }
+
+  .lumenia-advantages__card:nth-child(1),
+  .lumenia-advantages__card:nth-child(2) {
+    --arc-offset: 10px;
+  }
+
+  .lumenia-advantages__card:nth-child(3),
+  .lumenia-advantages__card:nth-child(4) {
+    --arc-offset: 88px;
+  }
+}
+
+@media (max-width: 900px) {
+  .lumenia-advantages {
+    min-height: 0;
+  }
+
+  .lumenia-advantages__container {
+    padding: 28px 16px 48px;
+  }
+
+  .lumenia-advantages__title {
+    font-size: 30px;
+  }
+
+  .lumenia-advantages__subtitle {
+    font-size: 22px;
+    margin-top: 6px;
+  }
+
+  .lumenia-advantages__grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    margin-top: 44px;
+  }
+
+  .lumenia-advantages__card {
+    --arc-offset: 0px !important;
+  }
+
+  .lumenia-advantages__card {
+    width: min(256px, 100%);
+    min-height: 274px;
+    border-radius: 128px;
+    padding: 28px 22px;
+    gap: 12px;
+  }
+
+  .lumenia-advantages__card-title,
+  .lumenia-advantages__card-text {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lumenia-advantages__title {
+    font-size: 24px;
+  }
+
+  .lumenia-advantages__subtitle {
+    font-size: 19px;
+  }
+}

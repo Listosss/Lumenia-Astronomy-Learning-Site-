@@ -1,0 +1,427 @@
+.profile-page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #020617;
+  color: #f1f5f9;
+}
+
+.profile-page__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(76, 29, 149, 0.25) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 90% 20%, rgba(14, 165, 233, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 40% 100%, rgba(115, 240, 215, 0.06) 0%, transparent 45%),
+    linear-gradient(180deg, #030712 0%, #0a0c14 50%, #020617 100%);
+}
+
+.profile-page__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.35) 50%, transparent 52%),
+    radial-gradient(1px 1px at 30% 80%, rgba(255, 255, 255, 0.25) 50%, transparent 52%),
+    radial-gradient(1px 1px at 70% 40%, rgba(255, 255, 255, 0.3) 50%, transparent 52%),
+    radial-gradient(1px 1px at 88% 70%, rgba(255, 255, 255, 0.22) 50%, transparent 52%);
+  opacity: 0.4;
+}
+
+.profile-page__shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.profile-page__main {
+  flex: 1 1 auto;
+  width: 100%;
+  padding: 36px 0 56px;
+}
+
+.profile-page__inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.profile-page__glass {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 28px 28px 32px;
+  border-radius: 28px;
+  background: rgba(30, 32, 40, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Заголовки PROFILE / ACHIEVEMENTS на одной линии */
+.profile-page__titles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 4px;
+}
+
+.profile-page__titles-cell {
+  min-width: 0;
+}
+
+.profile-page__titles-cell--profile {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-page__titles-cell--profile .profile-page__section-title {
+  margin: 0;
+  padding-right: 0;
+  flex: 1 1 auto;
+}
+
+.profile-page__settings {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(248, 250, 252, 0.9);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.profile-page__settings:hover {
+  color: #73f0d7;
+  border-color: rgba(115, 240, 215, 0.35);
+  background: rgba(115, 240, 215, 0.08);
+}
+
+.profile-page__settings svg {
+  width: 22px;
+  height: 22px;
+}
+
+.profile-page__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.profile-page__profile {
+  position: relative;
+  box-sizing: border-box;
+  padding: 8px 18px 20px;
+  border-radius: 20px;
+  background: rgba(22, 24, 32, 0.72);
+  border: 1px solid rgba(115, 240, 215, 0.1);
+}
+
+.profile-page__section-title {
+  margin: 0 0 22px;
+  font-family: "Tektur", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  color: #73f0d7;
+  text-transform: uppercase;
+}
+
+.profile-page__titles .profile-page__section-title {
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+
+.profile-page__avatar-wrap {
+  position: relative;
+  width: min(132px, 72%);
+  margin: 0 auto 18px;
+}
+
+.profile-page__avatar-ring {
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(145deg, rgba(115, 240, 215, 0.35), rgba(198, 170, 255, 0.35));
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+}
+
+.profile-page__avatar {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #111;
+}
+
+.profile-page__avatar-edit {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 17, 24, 0.92);
+  color: #73f0d7;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.15s ease,
+    background 0.2s ease;
+}
+
+.profile-page__avatar-edit:hover {
+  background: rgba(115, 240, 215, 0.15);
+  transform: scale(1.05);
+}
+
+.profile-page__avatar-edit svg {
+  width: 16px;
+  height: 16px;
+}
+
+.profile-page__level-row {
+  display: flex;
+  flex-direction: row;
+  /* Меняем центрирование на выравнивание по верхнему краю */
+  align-items: flex-start; 
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.profile-page__star-badge {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+.profile-page__star-icon {
+  width: 44px;
+  height: 44px;
+  color: #c6aaff;
+  filter: drop-shadow(0 0 10px rgba(198, 170, 255, 0.35));
+}
+
+.profile-page__star-num {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* Убираем -52%, ставим ровные -50% и добавляем line-height, чтобы текстовый контейнер не косил */
+  transform: translate(-50%, -48%); 
+  line-height: 1;
+  font-family: "Tektur", sans-serif;
+  font-size: 16px; /* Можно сделать чуть крупнее */
+  font-weight: 700;
+  /* Меняем цвет на темно-фиолетовый/почти черный для контраста на светлом фоне */
+  color: #1a1525; 
+  pointer-events: none;
+}
+
+.profile-page__bar-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* Магия здесь: (44px высота звезды - 18px высота бара) / 2 = 13px */
+  /* Это выровняет ровно центры звезды и самой полоски прогресса */
+  margin-top: 13px; 
+}
+
+.profile-page__bar-track {
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(15, 17, 24, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.profile-page__bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a78bfa 0%, #c6aaff 50%, #e9ddff 100%);
+  box-shadow: 0 0 16px rgba(198, 170, 255, 0.35);
+  transition: width 0.35s ease;
+}
+
+.profile-page__xp-caption {
+  align-self: flex-end;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(203, 213, 225, 0.85);
+}
+
+.profile-page__name {
+  margin: 0 0 6px;
+  font-family: "Tektur", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #73f0d7;
+  text-align: center;
+}
+
+.profile-page__email {
+  margin: 0 0 18px;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 14px;
+  color: rgba(203, 213, 225, 0.88);
+  text-align: center;
+  word-break: break-all;
+}
+
+.profile-page__logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  max-width: 160px;
+  margin: 0;
+  padding: 7px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #efc19c;
+  color: #1e1b18;
+  font-family: "Tektur", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(239, 193, 156, 0.22);
+  transition:
+    filter 0.2s ease,
+    transform 0.15s ease;
+}
+
+.profile-page__logout:hover {
+  filter: brightness(1.05);
+}
+
+.profile-page__logout:active {
+  transform: translateY(1px);
+}
+
+.profile-page__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.profile-page__admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(115, 240, 215, 0.45);
+  background: rgba(12, 35, 40, 0.84);
+  color: #9ff7e5;
+  text-decoration: none;
+  font-family: "Tektur", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 16px rgba(115, 240, 215, 0.16);
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.profile-page__admin-btn:hover {
+  filter: brightness(1.06);
+}
+
+.profile-page__admin-btn:active {
+  transform: translateY(1px);
+}
+
+.profile-page__achievements {
+  min-width: 0;
+}
+
+.profile-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .profile-page__glass {
+    padding: 22px 18px 26px;
+  }
+
+  .profile-page__titles {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .profile-page__titles-cell--profile {
+    order: 1;
+  }
+
+  .profile-page__titles-cell:not(.profile-page__titles-cell--profile) {
+    order: 2;
+  }
+
+  .profile-page__columns {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-page__profile {
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .profile-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-page__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-page__main {
+    padding: 20px 0 40px;
+  }
+
+  .profile-page__inner {
+    padding: 0 16px;
+  }
+}

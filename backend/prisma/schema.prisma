@@ -1,0 +1,145 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Role {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  title     String
+  users     User[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id               String            @id @default(cuid())
+  email            String            @unique
+  username         String            @unique
+  passwordHash     String
+  xp               Int               @default(0)
+  level            Int               @default(1)
+  avatarUrl        String?
+  roleId           String
+  role             Role              @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  progress         UserProgress[]
+  achievements     UserAchievement[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  lastLoginAt      DateTime?
+  isActive         Boolean           @default(true)
+}
+
+model Chapter {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String?
+  orderIndex  Int      @unique
+  lessons     Lesson[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  isPublished Boolean  @default(true)
+}
+
+model Lesson {
+  id          String         @id @default(cuid())
+  chapterId   String
+  chapter     Chapter        @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  slug        String         @unique
+  title       String
+  subtitle    String?
+  description String
+  difficulty  String
+  duration    String?
+  tags        Json?
+  imageUrl    String?
+  quizImageUrl String?
+  orderIndex  Int
+  theory      Json
+  baseXP      Int            @default(50)
+  questions   Question[]
+  progress    UserProgress[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  isPublished Boolean        @default(true)
+
+  @@unique([chapterId, orderIndex])
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  lessonId    String
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  text        String
+  options     Json
+  correct     Int
+  xp          Int      @default(10)
+  explanation String?
+  orderIndex  Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([lessonId, orderIndex])
+}
+
+model UserProgress {
+  id               String   @id @default(cuid())
+  userId           String
+  lessonId         String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson           Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  theoryCompleted  Boolean  @default(false)
+  quizCompleted    Boolean  @default(false)
+  totalEarnedXP    Int      @default(0)
+  correctAnswers   Int      @default(0)
+  awardedQuestions Json?
+  startedAt        DateTime @default(now())
+  completedAt      DateTime?
+  updatedAt        DateTime @updatedAt
+
+  @@unique([userId, lessonId])
+}
+
+model Achievement {
+  id          String            @id @default(cuid())
+  code        String            @unique
+  title       String
+  description String
+  icon        String
+  xpReward    Int               @default(0)
+  users       UserAchievement[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model UserAchievement {
+  id            String      @id @default(cuid())
+  userId        String
+  achievementId String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  earnedAt      DateTime    @default(now())
+
+  @@unique([userId, achievementId])
+}
+
+model Glossary {
+  id          String   @id @default(cuid())
+  term        String   @unique
+  definition  String
+  category    String?
+  sourceUrl   String?
+  orderIndex  Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  isPublished Boolean  @default(true)
+}

@@ -1,0 +1,300 @@
+.about-us {
+  position: relative;
+  width: 100%;
+  min-height: 900px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  background-color: #001120;
+  padding-top: 24px;
+  padding-bottom: 36px;
+  scroll-margin-top: 0;
+}
+
+.about-us__background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: translateY(var(--about-bg-shift, 0px)) scale(1.08);
+  transition: transform 0.2s linear;
+  will-change: transform;
+}
+
+.about-us::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 10, 24, 0.5);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about-us__overlay-top {
+  position: absolute;
+  top: 68px;
+  left: 52px;
+  width: min(600px, calc(100% - 64px));
+  height: 270px;
+  border-radius: 34px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 17, 32, 0.42) 0%,
+    rgba(0, 17, 32, 0.72) 30%,
+    rgba(0, 17, 32, 0.92) 100%
+  );
+  z-index: 1;
+}
+
+.about-us__overlay-bottom {
+  position: absolute;
+  top: 470px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 17, 32, 0.42) 0%,
+    rgba(0, 17, 32, 0.72) 30%,
+    rgba(0, 17, 32, 0.92) 100%
+  );
+  z-index: 1;
+}
+
+.about-us__intro-card {
+  position: relative;
+  z-index: 2;
+  padding-top: 70px;
+  padding-left: 54px;
+  max-width: 600px;
+}
+
+.about-us__intro-title {
+  margin: 38px 0 0 38px;
+  max-width: 600px;
+  color: #c6aaff;
+  font-family: "Tektur", sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.6px;
+}
+
+.about-us__intro-text {
+  margin: 20px 0 0 38px;
+  max-width: 540px;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: 0.2px;
+  opacity: 0.92;
+}
+
+.about-us__mission {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto auto 0;
+  width: min(860px, calc(100% - 48px));
+  padding: 0 12px 28px;
+  text-align: center;
+}
+
+.about-us__mission-title {
+  margin: 0;
+  color: #c6aaff;
+  font-family: "Tektur", sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.48px;
+}
+
+.about-us__mission-text {
+  margin: 28px 0 24px;
+  max-width: 760px;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 18px;
+  line-height: 1.65;
+  letter-spacing: 0.2px;
+  opacity: 0.92;
+}
+
+.about-us__button {
+  width: 236px;
+  height: 42px;
+  border: 0;
+  border-radius: 10px;
+  background-color: #93d0f5;
+  color: #383838;
+  font-family: "Tektur", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.about-us__button:hover {
+  background-color: #7dc5f1;
+}
+
+.about-us__button:active {
+  transform: translateY(1px);
+}
+
+.about-us__button:focus-visible {
+  outline: 2px solid #c6aaff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1200px) {
+  .about-us {
+    min-height: 100vh;
+  }
+
+  .about-us__overlay-top {
+    top: 22px;
+    left: 24px;
+    width: min(620px, calc(100% - 48px));
+    height: 270px;
+  }
+
+  .about-us__overlay-bottom {
+    top: 236px;
+  }
+
+  .about-us__intro-card {
+    max-width: 540px;
+    padding-top: 56px;
+    padding-left: 44px;
+  }
+
+  .about-us__intro-title {
+    font-size: 28px;
+  }
+
+  .about-us__intro-text,
+  .about-us__mission-text {
+    font-size: 17px;
+  }
+
+  .about-us__mission {
+    width: min(780px, calc(100% - 40px));
+    padding: 0 10px 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-us {
+    min-height: 100vh;
+    padding-top: 10px;
+    padding-bottom: 24px;
+  }
+
+  .about-us__overlay-top {
+    width: calc(100% - 24px);
+    left: 12px;
+    right: 12px;
+    height: 230px;
+    border-radius: 24px;
+    top: 14px;
+  }
+
+  .about-us__overlay-bottom {
+    top: 206px;
+  }
+
+  .about-us__intro-card {
+    padding-top: 40px;
+    padding-left: 28px;
+    padding-right: 20px;
+  }
+
+  .about-us__intro-title {
+    font-size: 24px;
+    letter-spacing: 0.48px;
+  }
+
+  .about-us__intro-text {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .about-us__mission {
+    width: calc(100% - 20px);
+    padding: 0 8px 18px;
+  }
+
+  .about-us__mission-title {
+    font-size: 24px;
+  }
+
+  .about-us__mission-text {
+    margin-top: 18px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-us {
+    min-height: 100vh;
+    padding-bottom: 20px;
+  }
+
+  .about-us__overlay-top {
+    height: 202px;
+  }
+
+  .about-us__overlay-bottom {
+    top: 188px;
+  }
+
+  .about-us__intro-card {
+    padding-top: 30px;
+    padding-left: 20px;
+    padding-right: 14px;
+  }
+
+  .about-us__intro-title {
+    font-size: 21px;
+    line-height: 1.2;
+  }
+
+  .about-us__intro-text {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .about-us__mission {
+    width: calc(100% - 12px);
+    padding: 0 6px 14px;
+  }
+
+  .about-us__mission-title {
+    font-size: 21px;
+    line-height: 1.2;
+  }
+
+  .about-us__mission-text {
+    margin-top: 14px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .about-us__button {
+    width: 100%;
+    max-width: 236px;
+  }
+}

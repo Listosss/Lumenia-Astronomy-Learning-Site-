@@ -1,0 +1,311 @@
+.lesson-page {
+  min-height: 100vh;
+  color: #eef4ff;
+  position: relative;
+}
+
+.lesson-page__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60% 45% at 15% 20%, rgba(167, 139, 250, 0.28), transparent 72%),
+    radial-gradient(55% 40% at 85% 75%, rgba(56, 189, 248, 0.22), transparent 72%),
+    radial-gradient(92% 70% at 50% -10%, rgba(147, 197, 253, 0.18), transparent 62%),
+    linear-gradient(180deg, #17213f 0%, #0a132b 52%, #050b1c 100%);
+}
+
+.lesson-page__shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.lesson-page__main {
+  flex: 1 1 auto;
+  padding: 34px 20px 58px;
+}
+
+.lesson-page__inner {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.lesson-page__card {
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid rgba(147, 208, 245, 0.24);
+  background: rgba(10, 14, 28, 0.75);
+  box-shadow: 0 24px 46px rgba(0, 0, 0, 0.44);
+}
+
+.lesson-page__head {
+  margin-bottom: 18px;
+}
+
+.lesson-page__head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lesson-page__chapter {
+  margin: 0 0 8px;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 14px;
+  color: rgba(201, 219, 255, 0.78);
+}
+
+.lesson-page__abort {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(147, 208, 245, 0.36);
+  background: rgba(8, 12, 24, 0.22);
+  color: rgba(225, 238, 255, 0.9);
+  border-radius: 9px;
+  padding: 0;
+  font-family: "Tektur", sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.lesson-page__abort:hover {
+  background: rgba(13, 22, 44, 0.42);
+  border-color: rgba(147, 208, 245, 0.6);
+  color: #f0f6ff;
+}
+
+.lesson-page__title {
+  margin: 0 0 16px;
+  font-family: "Tektur", sans-serif;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  color: #d6c4ff;
+}
+
+.lesson-page__progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lesson-page__progress-track {
+  flex: 1 1 auto;
+  height: 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(147, 208, 245, 0.35);
+  background: rgba(7, 14, 32, 0.82);
+  overflow: hidden;
+}
+
+.lesson-page__progress-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7dd3fc 0%, #67e8f9 45%, #c4b5fd 100%);
+}
+
+.lesson-page__progress-label {
+  min-width: 54px;
+  text-align: right;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 14px;
+}
+
+.lesson-page__theory {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lesson-page__text {
+  margin: 0;
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid rgba(125, 216, 240, 0.2);
+  background: rgba(3, 10, 24, 0.68);
+  font-family: "Anonymous Pro", monospace;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(241, 245, 255, 0.95);
+}
+
+.lesson-page__image-card {
+  margin: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  background: rgba(6, 10, 23, 0.75);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(160px, 240px) 1fr;
+  align-items: stretch;
+  gap: 0;
+}
+
+.lesson-page__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.lesson-page__caption {
+  margin: 0;
+  padding: 16px 18px;
+  border-left: 1px solid rgba(167, 139, 250, 0.2);
+  font-family: "Anonymous Pro", monospace;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(224, 231, 255, 0.86);
+  display: flex;
+  align-items: center;
+}
+
+.lesson-page__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lesson-page__btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-width: 130px;
+  font-family: "Tektur", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.lesson-page__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lesson-page__btn--ghost {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+}
+
+.lesson-page__btn--primary {
+  background: linear-gradient(135deg, rgba(94, 234, 212, 0.92), rgba(125, 211, 252, 0.95));
+  color: #082f49;
+}
+
+.lesson-page__result {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  background: rgba(2, 8, 23, 0.68);
+}
+
+.lesson-page__result-title {
+  margin: 0;
+  font-family: "Tektur", sans-serif;
+  font-size: 24px;
+  color: #c4b5fd;
+}
+
+.lesson-page__result-line {
+  margin: 0;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 16px;
+}
+
+.lesson-page__finish-btn {
+  margin-top: 8px;
+  justify-self: end;
+}
+
+.lesson-page__modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(1, 3, 10, 0.72);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+
+.lesson-page__modal {
+  width: min(100%, 560px);
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  background: rgba(8, 13, 27, 0.95);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+  padding: 18px;
+}
+
+.lesson-page__modal-title {
+  margin: 0 0 10px;
+  font-family: "Tektur", sans-serif;
+  font-size: 22px;
+  color: #f0abfc;
+}
+
+.lesson-page__modal-text {
+  margin: 0;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(230, 236, 248, 0.92);
+}
+
+.lesson-page__modal-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .lesson-page__main {
+    padding: 24px 14px 40px;
+  }
+
+  .lesson-page__card {
+    padding: 16px;
+  }
+
+  .lesson-page__actions {
+    justify-content: stretch;
+  }
+
+  .lesson-page__btn {
+    flex: 1 1 auto;
+  }
+
+  .lesson-page__head-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lesson-page__image-card {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-page__image {
+    max-height: 260px;
+  }
+
+  .lesson-page__caption {
+    border-left: none;
+    border-top: 1px solid rgba(167, 139, 250, 0.2);
+  }
+}

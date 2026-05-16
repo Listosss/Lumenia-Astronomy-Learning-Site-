@@ -1,0 +1,79 @@
+# Development stack with hot reload.
+# Usage: docker compose up --build
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lumenia-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-lumenia}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-lumenia}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - lumenia-network
+
+  backend:
+    build:
+      context: ./backend
+      target: development
+    container_name: lumenia-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-4000}:4000"
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-lumenia}
+      JWT_SECRET: ${JWT_SECRET:-lumenia_dev_secret_change_me}
+      SEED_DATABASE: ${SEED_DATABASE:-true}
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/prisma:/app/prisma
+      - ./backend/prisma.config.ts:/app/prisma.config.ts
+      - backend_node_modules:/app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - lumenia-network
+
+  frontend:
+    build:
+      context: ./client
+      target: development
+    container_name: lumenia-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    environment:
+      VITE_PROXY_TARGET: http://backend:4000
+    volumes:
+      - ./client/src:/app/src
+      - ./client/public:/app/public
+      - ./client/index.html:/app/index.html
+      - ./client/vite.config.js:/app/vite.config.js
+      - client_node_modules:/app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - lumenia-network
+
+networks:
+  lumenia-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  backend_node_modules:
+  client_node_modules:

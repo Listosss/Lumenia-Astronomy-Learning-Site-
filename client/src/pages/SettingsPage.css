@@ -1,0 +1,477 @@
+.settings-page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #020617;
+  color: #f1f5f9;
+  --settings-label-w: 132px;
+  --settings-control-h: 44px;
+  --settings-col-gap: 28px;
+}
+
+.settings-page__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(76, 29, 149, 0.25) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 90% 20%, rgba(14, 165, 233, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 40% 100%, rgba(115, 240, 215, 0.06) 0%, transparent 45%),
+    linear-gradient(180deg, #030712 0%, #0a0c14 50%, #020617 100%);
+}
+
+.settings-page__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.35) 50%, transparent 52%),
+    radial-gradient(1px 1px at 30% 80%, rgba(255, 255, 255, 0.25) 50%, transparent 52%),
+    radial-gradient(1px 1px at 70% 40%, rgba(255, 255, 255, 0.3) 50%, transparent 52%),
+    radial-gradient(1px 1px at 88% 70%, rgba(255, 255, 255, 0.22) 50%, transparent 52%);
+  opacity: 0.4;
+}
+
+.settings-page__shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.settings-page__main {
+  flex: 1 1 auto;
+  width: 100%;
+  padding: clamp(30px, 5vh, 60px) 0;
+}
+
+.settings-page__inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.settings-page__glass {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: min(640px, calc(100vh - 140px));
+  padding: clamp(24px, 3.5vw, 32px) clamp(22px, 3vw, 28px) clamp(20px, 2.5vh, 24px);
+  border-radius: 28px;
+  background: rgba(30, 32, 40, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.settings-page__heading {
+  margin: 0 0 clamp(22px, 3.2vh, 30px);
+  flex-shrink: 0;
+  font-family: "Tektur", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  color: #73f0d7;
+  text-transform: uppercase;
+}
+
+/* Как у «SETTINGS», чуть компактнее — отдельный раздел формы */
+.settings-page__interface-heading {
+  margin: 0 0 clamp(16px, 2.4vh, 22px);
+  flex-shrink: 0;
+  font-family: "Tektur", sans-serif;
+  font-size: clamp(14px, 0.35vw + 13px, 15px);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  color: #73f0d7;
+  text-transform: uppercase;
+}
+
+/* Две колонки: форма (account + interface) | только аватар, по высоте равны */
+.settings-page__body {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--settings-col-gap);
+  align-items: stretch;
+  min-height: 0;
+}
+
+.settings-page__col--account {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.settings-page__section {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-page__section--interface {
+  margin-top: clamp(24px, 4vh, 36px);
+  padding-top: clamp(22px, 3.5vh, 32px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.settings-page__section-fields--account {
+  padding-top: 2px;
+}
+
+.settings-page__section-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-page__col--profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 100%;
+}
+
+.settings-page__avatar-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: min(420px, 55vh);
+}
+
+/* Строка: лейбл | контрол — одинаковая сетка слева и в preferences */
+.settings-page__row {
+  display: grid;
+  grid-template-columns: var(--settings-label-w) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  margin: 0;
+  min-height: var(--settings-control-h);
+}
+
+.settings-page__label {
+  font-family: "Anonymous Pro", monospace;
+  font-size: 14px;
+  line-height: 1.2;
+  color: rgba(248, 250, 252, 0.95);
+  padding: 0;
+  align-self: center;
+}
+
+.settings-page__control {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--settings-control-h);
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid #73f0d7;
+  background: rgba(15, 17, 24, 0.35);
+  color: #f8fafc;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 14px;
+  line-height: 1.2;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.settings-page__input {
+  padding: 0 36px 0 14px;
+}
+
+.settings-page__input-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.settings-page__input-wrap .settings-page__input {
+  padding-right: 40px;
+}
+
+.settings-page__input::placeholder {
+  color: rgba(148, 163, 184, 0.65);
+}
+
+.settings-page__control:focus {
+  border-color: rgba(115, 240, 215, 0.95);
+  box-shadow: 0 0 0 1px rgba(115, 240, 215, 0.25);
+}
+
+.settings-page__input-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: rgba(248, 250, 252, 0.85);
+  pointer-events: none;
+}
+
+.settings-page__select-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: var(--settings-control-h);
+}
+
+.settings-page__select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid rgba(115, 240, 215, 0.85);
+  border-bottom: 2px solid rgba(115, 240, 215, 0.85);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+.settings-page__select {
+  padding: 0 36px 0 14px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.settings-page__avatar-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px 8px;
+}
+
+.settings-page__avatar-glow {
+  position: absolute;
+  left: 50%;
+  top: 88px;
+  width: 220px;
+  height: 220px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(115, 240, 215, 0.42) 0%,
+    rgba(115, 240, 215, 0.1) 42%,
+    transparent 68%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.settings-page__avatar-ring {
+  position: relative;
+  z-index: 1;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(145deg, rgba(115, 240, 215, 0.5), rgba(56, 189, 248, 0.35));
+  box-shadow:
+    0 0 36px rgba(115, 240, 215, 0.4),
+    0 0 64px rgba(45, 212, 191, 0.14);
+}
+
+.settings-page__avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #111;
+}
+
+.settings-page__avatar-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 240px;
+  margin-top: 20px;
+}
+
+.settings-page__file-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.settings-page__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  font-family: "Tektur", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition:
+    filter 0.2s ease,
+    transform 0.15s ease;
+}
+
+.settings-page__btn:active {
+  transform: translateY(1px);
+}
+
+.settings-page__btn--primary {
+  background: #93d0f5;
+  color: #0f172a;
+  box-shadow: 0 4px 16px rgba(147, 208, 245, 0.25);
+}
+
+.settings-page__btn--primary:hover {
+  filter: brightness(1.04);
+}
+
+.settings-page__btn--upload {
+  background: #93d0f5;
+  color: #0f172a;
+  box-shadow: 0 4px 16px rgba(147, 208, 245, 0.22);
+}
+
+.settings-page__btn--upload:hover {
+  filter: brightness(1.04);
+}
+
+.settings-page__btn--muted {
+  background: rgba(203, 213, 225, 0.35);
+  color: #0f172a;
+}
+
+.settings-page__btn--muted:hover {
+  filter: brightness(1.06);
+}
+
+.settings-page__btn--danger {
+  background: #efc19c;
+  color: #1e1b18;
+  box-shadow: 0 4px 16px rgba(239, 193, 156, 0.22);
+}
+
+.settings-page__btn--danger:hover {
+  filter: brightness(1.04);
+}
+
+.settings-page__btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.settings-page__error {
+  margin: 18px 0 0;
+  flex-shrink: 0;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 13px;
+  color: #fca5a5;
+}
+
+.settings-page__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-top: auto;
+  padding-top: 22px;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.settings-page__footer-left {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-page__toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10040;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: rgba(15, 17, 24, 0.95);
+  border: 1px solid rgba(115, 240, 215, 0.35);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  font-family: "Tektur", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #73f0d7;
+  animation: settings-toast-in 0.35s ease;
+}
+
+@keyframes settings-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 800px) {
+  .settings-page__body {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+
+  .settings-page__avatar-panel {
+    min-height: 0;
+    padding: 8px 0 12px;
+  }
+
+  .settings-page__col--profile {
+    min-height: 0;
+  }
+
+  .settings-page__row {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .settings-page__label {
+    align-self: flex-start;
+  }
+
+  .settings-page__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .settings-page__footer-left {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .settings-page__footer .settings-page__btn--danger {
+    width: 100%;
+  }
+}

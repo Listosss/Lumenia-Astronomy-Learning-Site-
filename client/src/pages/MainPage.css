@@ -1,0 +1,12 @@
+.main-page {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Без чёрных «полос» между секциями: раньше margin-top у section+section
+     на чёрном фоне main давал заметные щели сверху/снизу блока преимуществ */
+  background: #01040a;
+}
+
+.main-page > section + section {
+  margin-top: 0;
+}

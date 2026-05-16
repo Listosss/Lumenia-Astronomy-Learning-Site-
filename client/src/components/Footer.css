@@ -1,0 +1,120 @@
+.footer {
+  width: 100%;
+  background-color: #1a1a1f;
+  box-shadow: 0 -4px 4px rgba(0, 0, 0, 0.25);
+  border-top: 1px solid rgba(198, 170, 255, 0.12);
+}
+
+.footer__inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 22px 20px 26px;
+  text-align: center;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #6b4ba3 0%, #4a2f7a 100%);
+  color: #f0e8ff;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(90, 50, 140, 0.45);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.footer__social svg {
+  width: 20px;
+  height: 20px;
+}
+
+.footer__social:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(147, 208, 245, 0.25);
+  background: linear-gradient(145deg, #7a58b8 0%, #5a3d8f 100%);
+}
+
+.footer__social:focus-visible {
+  outline: 2px solid #93d0f5;
+  outline-offset: 3px;
+}
+
+.footer__pipe-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  row-gap: 8px;
+}
+
+.footer__pipe-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer__pipe {
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  margin: 0 12px;
+  background: rgba(255, 255, 255, 0.28);
+  vertical-align: middle;
+}
+
+.footer__pipe-link {
+  font-family: "Anonymous Pro", monospace;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.footer__pipe-link:hover {
+  color: #c6aaff;
+}
+
+.footer__pipe-link:focus-visible {
+  outline: 2px solid #93d0f5;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.footer__copy {
+  margin: 4px 0 0;
+  font-family: "Anonymous Pro", monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 520px) {
+  .footer__pipe {
+    margin: 0 8px;
+  }
+
+  .footer__pipe-link {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,135 @@
+.glossary-page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #020617;
+  color: #f1f5f9;
+}
+
+/* Многослойный космический фон */
+.glossary-page__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 55% at 15% 15%, rgba(76, 29, 149, 0.28) 0%, transparent 52%),
+    radial-gradient(ellipse 75% 50% at 88% 25%, rgba(14, 165, 233, 0.14) 0%, transparent 48%),
+    radial-gradient(ellipse 60% 40% at 45% 85%, rgba(115, 240, 215, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 120%, rgba(30, 58, 138, 0.2) 0%, transparent 55%),
+    linear-gradient(185deg, #030712 0%, #0a0c14 42%, #020617 100%);
+}
+
+.glossary-page__bg::before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  background-image:
+    radial-gradient(1.2px 1.2px at 6% 14%, rgba(255, 255, 255, 0.85) 50%, transparent 52%),
+    radial-gradient(1px 1px at 18% 42%, rgba(255, 255, 255, 0.55) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 32% 8%, rgba(200, 230, 255, 0.75) 50%, transparent 52%),
+    radial-gradient(1px 1px at 48% 62%, rgba(255, 255, 255, 0.45) 50%, transparent 52%),
+    radial-gradient(1px 1px at 61% 28%, rgba(255, 255, 255, 0.65) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 74% 11%, rgba(255, 255, 255, 0.8) 50%, transparent 52%),
+    radial-gradient(1px 1px at 88% 48%, rgba(226, 232, 240, 0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 94% 78%, rgba(255, 255, 255, 0.55) 50%, transparent 52%),
+    radial-gradient(1px 1px at 22% 88%, rgba(255, 255, 255, 0.4) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 41% 72%, rgba(186, 230, 253, 0.55) 50%, transparent 52%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  opacity: 0.55;
+}
+
+.glossary-page__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, rgba(34, 211, 238, 0.06) 0%, transparent 45%),
+    radial-gradient(ellipse 100% 60% at 100% 60%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.glossary-page__shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.glossary-page__main {
+  flex: 1 1 auto;
+  width: 100%;
+  padding-top: 36px;
+  padding-bottom: 56px;
+}
+
+.glossary-page__inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 28px 96px;
+}
+
+.glossary-page__intro {
+  margin: 0 auto 48px;
+  max-width: 42rem;
+  text-align: center;
+}
+
+.glossary-page__title {
+  margin: 0 0 12px;
+  font-family: "Tektur", sans-serif;
+  font-size: clamp(26px, 3.5vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: #f8fafc;
+}
+
+.glossary-page__subtitle {
+  margin: 0;
+  font-family: "Anonymous Pro", monospace;
+  font-size: clamp(16px, 1.8vw, 18px);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: #cbd5e1;
+}
+
+/* Две колонки: левая выше по контенту, правая — по высоте контента и по центру по вертикали */
+.glossary-page__card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  min-height: 0;
+  overflow: visible;
+  border-radius: 0;
+  filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 900px) {
+  .glossary-page__main {
+    padding-top: 20px;
+    padding-bottom: 40px;
+  }
+
+  .glossary-page__inner {
+    padding: 36px 18px 64px;
+  }
+
+  .glossary-page__intro {
+    margin-bottom: 36px;
+  }
+
+  .glossary-page__card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

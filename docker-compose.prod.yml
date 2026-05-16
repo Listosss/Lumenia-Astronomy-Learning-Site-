@@ -1,0 +1,62 @@
+# Production stack (optimized images, no source bind mounts).
+# Usage: docker compose -f docker-compose.prod.yml up --build -d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lumenia-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-lumenia}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-lumenia}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - lumenia-network
+
+  backend:
+    build:
+      context: ./backend
+      target: production
+    container_name: lumenia-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-lumenia}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env for production}
+      SEED_DATABASE: ${SEED_DATABASE:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - lumenia-network
+
+  frontend:
+    build:
+      context: ./client
+      target: production
+      args:
+        VITE_API_URL: /api
+    container_name: lumenia-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    depends_on:
+      - backend
+    networks:
+      - lumenia-network
+
+networks:
+  lumenia-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
